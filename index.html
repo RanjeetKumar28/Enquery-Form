@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Project Enquiry</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #0f172a, #020617);
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+        }
+
+        p {
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: white;
+            outline: none;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #aaa;
+        }
+
+        select option {
+            color: black;
+        }
+
+        .budget {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 14px;
+            border-radius: 12px;
+            background: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            box-shadow: 0 0 12px white;
+        }
+
+        .trust {
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 12px;
+        }
+
+        /* Responsive */
+        @media(max-width:480px) {
+            .form-box {
+                padding: 20px;
+            }
+
+            .budget {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="form-box">
+
+            <h2>🚀 Work With Me</h2>
+            <p>Tell me your idea — I will convert it into a powerful digital product</p>
+
+            <form action="https://api.web3forms.com/submit" method="POST" onsubmit="return validateForm()">
+
+                <input type="hidden" name="access_key" value="ebf6ed90-7546-4827-8dd0-92bc9424094b">
+
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+
+                <input type="tel" name="phone" maxlength="10" pattern="[0-9]{10}"
+                    oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Phone Number" required>
+
+                <select name="service" required>
+                    <option value="">What do you need?</option>
+                    <option>Website</option>
+                    <option>Mobile App</option>
+                    <option>3D Website</option>
+                    <option>Full Stack Project</option>
+                </select>
+
+                <select name="technology" required>
+                    <option value="">Preferred Technology</option>
+                    <option>React JS</option>
+                    <option>Next JS</option>
+                    <option>Java</option>
+                    <option>JavaScript</option>
+                    <option>MERN Stack</option>
+                    <option>Firebase</option>
+                    <option>Not Sure</option>
+                </select>
+
+                <div class="budget">
+                    <select name="currency" id="currency" required>
+                        <option value="">Currency</option>
+                        <option value="INR">₹ INR</option>
+                        <option value="USD">$ USD</option>
+                    </select>
+
+                    <input type="number" name="budget" id="budget" placeholder="Enter Budget" required>
+                </div>
+
+                <input type="date" name="deadline" required>
+
+                <textarea name="features" placeholder="Features (Login, Payment etc.)" required></textarea>
+
+                <textarea name="idea" placeholder="Describe your project idea..." required></textarea>
+
+                <button type="submit">Submit Project 🚀</button>
+
+            </form>
+
+            <div class="trust">
+                🔒 Your information is 100% safe • High-quality professional work guaranteed
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function validateForm() {
+            const budget = document.getElementById("budget").value;
+            const currency = document.getElementById("currency").value;
+
+            if (currency === "INR" && budget < 5000) {
+                alert("Minimum budget should be ₹5000");
+                return false;
+            }
+
+            if (currency === "USD" && budget < 50) {
+                alert("Minimum budget should be $50");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>
